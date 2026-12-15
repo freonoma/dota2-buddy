@@ -133,5 +133,6 @@ export const HERO_POSITIONS: Record<number, number[]> = {
   137: [3],            // Primal Beast
   138: [1, 2],         // Muerta
   145: [1, 2],         // Kez
+  150: [4, 5],         // Bex & Bogg
   155: [4, 5],         // Largo
 };

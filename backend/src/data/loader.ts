@@ -27,6 +27,11 @@ type DotaConstantsHero = {
   icon: string;
 };
 
+// The constants file still calls hero 150 "Bex". The client name is the pair.
+const CLIENT_NAMES: Record<number, string> = {
+  150: "Bex & Bogg",
+};
+
 const HEROES: Hero[] = Object.values(
   heroesRaw as Record<string, DotaConstantsHero>
 ).map((h) => {
@@ -37,7 +42,7 @@ const HEROES: Hero[] = Object.values(
     id: h.id,
     name: h.name,
     shortName,
-    localizedName: h.localized_name,
+    localizedName: CLIENT_NAMES[h.id] ?? h.localized_name,
     primaryAttr: (h.primary_attr as Hero["primaryAttr"]) ?? "all",
     attackType: (h.attack_type as Hero["attackType"]) ?? "Melee",
     roles: h.roles ?? [],
