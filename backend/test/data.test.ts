@@ -50,6 +50,8 @@ describe("hero roster", () => {
   it("files the recently added heroes under the right ids", () => {
     expect(HERO_POSITIONS[145]?.some((p) => p === 1 || p === 2), "Kez is a core").toBe(true);
     expect(HERO_POSITIONS[131]?.some((p) => p === 4 || p === 5), "Ring Master is a support").toBe(true);
+    expect(HERO_POSITIONS[150]).toEqual([4, 5]);
+    expect(heroes.find((h) => h.id === 150)?.localizedName).toBe("Bex & Bogg");
   });
 
   it("gives every hero a usable icon url", () => {
